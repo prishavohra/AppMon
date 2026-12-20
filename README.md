@@ -22,23 +22,43 @@ For a detailed project explanation, see the [AppMon explanation PDF](docs/AppMon
 
 Replace the placeholders when a deployment URL is available. You may be able to access the hosted application without local setup, but available features depend on its credentials, configuration, and hosting environment.
 
+## Deployment options
+
+AppMon can be used in either of these deployment models:
+
+### Option 1: Streamlit Community Cloud
+
+- Users access the dashboard online.
+- Function Call Analytics works with uploaded CSV files.
+- Gemini-powered analysis and report generation can work when a Gemini key is configured in Streamlit Cloud secrets.
+- Live Monitoring can monitor processes running inside the cloud environment.
+- It cannot attach to or monitor processes running on users' personal computers.
+
+### Option 2: Run AppMon locally on Windows
+
+- Users launch AppMon on their own computers.
+- The Windows C monitoring DLL can attach to local processes.
+- Live CPU, memory, and process monitoring runs locally.
+- Function Call Analytics and Gemini features remain available when configured.
+
 ## Contents
 
-1. [Step 1: Clone the project from GitHub](#step-1-clone-the-project-from-github)
-2. [Step 2: Check requirements and understand the project](#step-2-check-requirements-and-understand-the-project)
-3. [Step 3: Set up Python](#step-3-set-up-python)
-4. [Step 4: Configure Gemini](#step-4-configure-gemini)
-5. [Step 5: Build the C SDK](#step-5-build-the-c-sdk)
+1. [Deployment options](#deployment-options)
+2. [Step 1: Clone the project from GitHub](#step-1-clone-the-project-from-github)
+3. [Step 2: Check requirements and understand the project](#step-2-check-requirements-and-understand-the-project)
+4. [Step 3: Set up Python](#step-3-set-up-python)
+5. [Step 4: Configure Gemini](#step-4-configure-gemini)
+6. [Step 5: Build the C SDK](#step-5-build-the-c-sdk)
    - [Streamlit Community Cloud deployment](#streamlit-community-cloud-deployment)
-6. [Step 6: Verify the build and run tests](#step-6-verify-the-build-and-run-tests)
-7. [Step 7: Launch the dashboard](#step-7-launch-the-dashboard)
-8. [Step 8: Monitor a process](#step-8-monitor-a-process)
-9. [Step 9: Analyze function execution logs](#step-9-analyze-function-execution-logs)
-10. [Step 10: Use the C SDK from another application](#step-10-use-the-c-sdk-from-another-application)
-11. [Step 11: Understand the AI agent and remediation](#step-11-understand-the-ai-agent-and-remediation)
-12. [Step 12: Find reports and generated files](#step-12-find-reports-and-generated-files)
-13. [Step 13: Review CI, project files, and contribute](#step-13-review-ci-project-files-and-contribute)
-14. [Step 14: Troubleshoot and understand limitations](#step-14-troubleshoot-and-understand-limitations)
+7. [Step 6: Verify the build and run tests](#step-6-verify-the-build-and-run-tests)
+8. [Step 7: Launch the dashboard](#step-7-launch-the-dashboard)
+9. [Step 8: Monitor a process](#step-8-monitor-a-process)
+10. [Step 9: Analyze function execution logs](#step-9-analyze-function-execution-logs)
+11. [Step 10: Use the C SDK from another application](#step-10-use-the-c-sdk-from-another-application)
+12. [Step 11: Understand the AI agent and remediation](#step-11-understand-the-ai-agent-and-remediation)
+13. [Step 12: Find reports and generated files](#step-12-find-reports-and-generated-files)
+14. [Step 13: Review CI, project files, and contribute](#step-13-review-ci-project-files-and-contribute)
+15. [Step 14: Troubleshoot and understand limitations](#step-14-troubleshoot-and-understand-limitations)
 
 ## Step 1: Clone the project from GitHub
 
