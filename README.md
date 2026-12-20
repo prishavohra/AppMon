@@ -16,7 +16,7 @@ For a detailed project explanation, see the [AppMon explanation PDF](docs/AppMon
 
 ## Live Application
 
-**Deployment URL:** [[ADD LIVE DEPLOYED APPLICATION LINK HERE](https://appmon-5vt4vpuco3hyvjgwmyw5d5.streamlit.app/)]
+**Deployment URL:** [(https://appmon-5vt4vpuco3hyvjgwmyw5d5.streamlit.app/)]
 
 [Open AppMon Live Application](https://appmon-5vt4vpuco3hyvjgwmyw5d5.streamlit.app/)
 
