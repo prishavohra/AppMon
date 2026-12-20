@@ -1,0 +1,12 @@
+timestamp,function_name,parent_function,execution_time_ms,status,trace_id,thread_id,error_type,error_message
+2026-12-18T09:05:12Z,login,request_handler,32.4,success,trace-001,worker-1,,
+2026-12-18T09:05:12Z,validate_user,login,18.1,success,trace-001,worker-1,,
+2026-12-18T09:05:13Z,fetch_user_details,login,142.8,success,trace-001,worker-1,,
+2026-12-18T09:05:13Z,generate_session,login,24.6,success,trace-001,worker-1,,
+2026-12-18T09:18:43Z,login,request_handler,41.7,success,trace-002,worker-2,,
+2026-12-18T09:18:43Z,validate_user,login,21.3,success,trace-002,worker-2,,
+2026-12-18T09:18:44Z,fetch_user_details,login,824.5,error,trace-002,worker-2,TimeoutError,"database query exceeded timeout"
+2026-12-18T09:42:05Z,login,request_handler,28.9,success,trace-003,worker-1,,
+2026-12-18T09:42:05Z,validate_user,login,16.2,success,trace-003,worker-1,,
+2026-12-18T09:42:06Z,fetch_user_details,login,693.4,failed,trace-003,worker-1,DatabaseError,"connection pool exhausted"
+2026-12-18T10:03:27Z,refresh_cache,,5.8,success,trace-004,worker-3,,

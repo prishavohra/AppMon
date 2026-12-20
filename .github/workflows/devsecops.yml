@@ -1,0 +1,73 @@
+name: devsecops
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: devsecops-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-analyze-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements-dev.txt
+            requirements.txt
+
+      - name: Install tooling
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y --no-install-recommends cppcheck binutils
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+
+      - name: Build C SDK, example app and leaky target
+        run: make all
+
+      - name: Verify Linux native deployment outputs
+        run: |
+          test -f build/libappmon.so
+          test -x build/leaky_target
+
+      - name: Static analysis - C (cppcheck)
+        run: make analyze
+
+      - name: Static analysis - Python (bandit, medium+ severity)
+        run: bandit -r python -ll
+
+      - name: Dependency audit (pip-audit)
+        run: pip-audit -r requirements.txt
+
+      - name: SDK smoke test (third-party C consumer detects injected leak)
+        run: make test
+
+      - name: Unit tests (ABI, bridge, agent loop with fake client)
+        run: python -m pytest tests -q
+
+      - name: E2E - leaky target -> detect -> Gemini diagnoses and remediates
+        env:
+          # Empty on forked PRs; the test then uses the scripted policy and says so.
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          APPMON_REPORTS: ${{ github.workspace }}/reports
+        run: python tests/e2e_agent_test.py
+
+      - name: Upload incident reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: incident-reports
+          path: reports/*.md
+          if-no-files-found: ignore

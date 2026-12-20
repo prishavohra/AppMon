@@ -1,0 +1,14 @@
+build/
+logs/
+__pycache__/
+*.pyc
+.pytest_cache/
+reports/*.md
+!reports/.gitkeep
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+.venv-run
+dist/
