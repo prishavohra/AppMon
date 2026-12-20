@@ -63,12 +63,9 @@ AppMon can be used in either of these deployment models:
 Install Git if it is not already available, then open a terminal in the folder where you want the project to live. Clone the GitHub repository:
 
 ```bash
-git clone https://github.com/OWNER/REPOSITORY.git
-cd REPOSITORY
+git clone https://github.com/prishavohra/AppMon.git
+cd AppMon
 ```
-
-Replace `OWNER` and `REPOSITORY` with the actual GitHub organization/user and repository name before running the commands. The repository URL is not available in this checkout, so do not guess it. If the project owner supplies a different clone URL, use that URL.
-
 All commands in the remaining steps should be run from this cloned repository's root folder. Confirm you are in the right folder:
 
 ```bash
@@ -168,7 +165,7 @@ APPMON_REMEDIATION=sandbox
 '@ | Set-Content -LiteralPath .env -Encoding ascii
 ```
 
-**Linux/macOS shell:**
+**Linux shell:**
 
 ```bash
 cat > .env <<'EOF'
@@ -511,8 +508,6 @@ The workflow reads the `GEMINI_API_KEY` GitHub Actions secret for the end-to-end
 2. Make a change with tests or documentation updates appropriate to its scope.
 3. Run the relevant Python tests and, for C changes, `make all`, `make test`, and `make analyze`.
 4. Open a pull request describing the change, validation performed, and any limitations.
-
-The repository URL and a named contributor/acknowledgements list are not present in this checkout. Add those details when the project owner provides them.
 
 ## Step 14: Troubleshoot and understand limitations
 
