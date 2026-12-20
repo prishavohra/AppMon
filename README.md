@@ -16,11 +16,9 @@ For a detailed project explanation, see the [AppMon explanation PDF](docs/AppMon
 
 ## Live Application
 
-**Deployment URL:** [ADD LIVE DEPLOYED APPLICATION LINK HERE]
+**Deployment URL:** [[ADD LIVE DEPLOYED APPLICATION LINK HERE](https://appmon-5vt4vpuco3hyvjgwmyw5d5.streamlit.app/)]
 
-[Open AppMon Live Application](ADD_LIVE_DEPLOYED_APPLICATION_LINK_HERE)
-
-Replace the placeholders when a deployment URL is available. You may be able to access the hosted application without local setup, but available features depend on its credentials, configuration, and hosting environment.
+[Open AppMon Live Application](https://appmon-5vt4vpuco3hyvjgwmyw5d5.streamlit.app/)
 
 ## Deployment options
 
